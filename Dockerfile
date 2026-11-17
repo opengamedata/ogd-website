@@ -2,11 +2,11 @@
 
 # STAGE 1: setup dependencies
 FROM python:3.12-slim-trixie AS setup
-WORKDIR /app
+WORKDIR /python
 
 # 1. Set up a venv for easy copying
 RUN python -m venv ./.venv
-ENV PATH="/app/.venv/bin:$PATH"
+ENV PATH="/python/.venv/bin:$PATH"
 
 # 2. Install reqs into venv
 #   Mount, rather than copy, reqs file for installing
@@ -32,10 +32,10 @@ FROM python:3.12-slim-trixie
 WORKDIR /app
 
 # 1. Copy venv from setup stage
-COPY --from=setup                                       /app/.venv      ./.venv
+COPY --from=setup                                       /python/.venv   /python/.venv
 COPY --from=css   --exclude=/app/src/assets/styles/scss /app/src/assets ./assets
 
-ENV PATH="/app/.venv/bin:$PATH"
+ENV PATH="/python/.venv/bin:$PATH"
 
 COPY --exclude=assets src/ ./
 # Remove redundant copy of the package code
