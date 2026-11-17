@@ -1,0 +1,23 @@
+services:
+  website:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ogd-website:testing
+    ports:
+      - "8080:8080"
+    develop:
+      watch:
+        - action: sync+restart
+          path: ./src
+          target: /app
+        - action: rebuild
+          path: requirements.txt
+        - action: rebuild
+          path: requirements-production.txt
+        - action: rebuild
+          path: gulpfile.js
+        - action: rebuild
+          path: package.json
+        - action: rebuild
+          path: package-lock.json
