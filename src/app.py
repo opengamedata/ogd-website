@@ -9,6 +9,8 @@ from typing import Dict, Optional
 
 from flask import Flask, render_template, current_app, request
 
+from ogd.apis.models.APIRequest import APIRequest, RESTType
+
 from ogd.apis.models.files.GameSummaries import GameSummaries, GameSummariesRequest
 from ogd.apis.models.files.DatasetResources import DatasetResourcesRequest, DatasetResources
 
@@ -47,6 +49,16 @@ from models.PipelineElement import PipelineElement
 
 application = Flask(__name__, static_folder="assets")
 application.config.update(AppConfig.APP_CONFIG)
+# At outset, put out a ping of the base API URL with a fairly long timeout.
+# This is to ensure that we don't have timeouts later simply due to the API taking time to spin up,
+# which can be an issue if using dynamic start/stop of VMs via GCP.
+# In most cases, this should just add a constant of a few millis to the time to load page (TODO : test that assumption),
+# and if it's been a while since anyone hit the API, it adds a short delay instead of failing.
+preheat = APIRequest(
+    url=AppConfig.APP_CONFIG.get('WEBSITE_API_URL_BASE', "http://localhost:5000"),
+    request_type=RESTType.GET,
+    timeout=5
+).Execute(logger=current_app.logger)
 
 @application.template_filter('log')
 def log(msg:str, level:str="INFO"):
