@@ -58,7 +58,7 @@ preheat = APIRequest(
     url=AppConfig.APP_CONFIG.get('WEBSITE_API_URL_BASE', "http://localhost:5000"),
     request_type=RESTType.GET,
     timeout=5
-).Execute(logger=current_app.logger)
+).Execute(logger=application.logger)
 
 @application.template_filter('log')
 def log(msg:str, level:str="INFO"):
@@ -157,6 +157,7 @@ def gamedata():
     :return: _description_
     :rtype: _type_
     """
+    ret_val : str
 
     # Declare variables
     game_details = None
@@ -184,17 +185,22 @@ def gamedata():
                 timeout=1
             ).Execute(logger=current_app.logger)
         except Exception:
-            return render_template("gamedata/gamedata.html", game_details=None, game_files=None, buttons=generatePipelineButtons(None), display_version=AppConfig.APP_CONFIG.get("DISPLAY_VERSION"))
-        # game_files = services.getGameFileInfoByMonth(game_id, year=last_month.year, month=last_month.month)
-        if isinstance(dataset_files, DatasetResources):
-            buttons = generatePipelineButtons(dataset_files)
+            ret_val = render_template("gamedata/gamedata.html", game_details=game_details, game_files=None, buttons=generatePipelineButtons(None), display_version=AppConfig.APP_CONFIG.get("DISPLAY_VERSION"))
         else:
-            err_str = f"Request for DatasetResources on {game_id} {last_month} dataset did not get a successful result!"
-            current_app.logger.error(err_str)
+            # game_files = services.getGameFileInfoByMonth(game_id, year=last_month.year, month=last_month.month)
+            if isinstance(dataset_files, DatasetResources):
+                buttons = generatePipelineButtons(dataset_files)
+                ret_val = render_template("gamedata/gamedata.html", game_details=game_details, game_files=dataset_files, buttons=buttons, display_version=AppConfig.APP_CONFIG.get("DISPLAY_VERSION"))
+            else:
+                err_str = f"Request for DatasetResources on {game_id} {last_month} dataset did not get a successful result!"
+                current_app.logger.error(err_str)
+                buttons = generatePipelineButtons(None)
+                ret_val = render_template("gamedata/gamedata.html", game_details=game_details, game_files=None, buttons=buttons, display_version=AppConfig.APP_CONFIG.get("DISPLAY_VERSION"))
     else:
         err_str = "gamedata.html got request with no game parameter!"
         current_app.logger.error(err_str)
-    return render_template("gamedata/gamedata.html", game_details=game_details, game_files=dataset_files, buttons=buttons, display_version=AppConfig.APP_CONFIG.get("DISPLAY_VERSION"))
+        ret_val = render_template("gamedata/gamedata.html", game_details=None, game_files=None, buttons=generatePipelineButtons(None), display_version=AppConfig.APP_CONFIG.get("DISPLAY_VERSION"))
+    return ret_val
 
 def generatePipelineButtons(game_files:Optional[DatasetResources]) -> Dict[str, PipelineElement]:
     raw_files        = {}
