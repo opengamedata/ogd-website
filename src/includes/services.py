@@ -4,19 +4,19 @@ from typing import Dict, Optional
 from flask import current_app
 
 from ogd.common.utils.fileio import loadJSONFile
-from ogd.common.utils.typing import Map
-from ogd.apis.models.APIRequest import APIRequest
-from ogd.apis.models.APIResponse import APIResponse
-from ogd.apis.models.enums.ResponseStatus import ResponseStatus
-from ogd.apis.models.enums.RESTType import RESTType
-from ogd.apis.models.files.GameSummary import GameSummary
-from ogd.apis.models.files.GameSummaries import GameSummaries
-from ogd.apis.utils.APIUtils import urljoin
+# from ogd.common.utils.typing import Map
+# from ogd.apis.models.APIRequest import APIRequest
+# from ogd.apis.models.APIResponse import APIResponse
+# from ogd.apis.models.enums.ResponseStatus import ResponseStatus
+# from ogd.apis.models.enums.RESTType import RESTType
+# from ogd.apis.models.files.GameSummary import GameSummary
+# from ogd.apis.models.files.GameSummaries import GameSummaries
+# from ogd.apis.utils.APIUtils import urljoin
 
-from config.AppConfig import AppConfig
+# from AppConfig import AppConfig
 # from models.APIResponse import APIResponse
 from models.GameDetails import GameDetails
-from models.GameFileInfo import GameFileInfo
+# from models.GameFileInfo import GameFileInfo
 
 def getGameList() -> Dict[str, GameDetails]:
     """ Get Games from game_list
@@ -25,8 +25,8 @@ def getGameList() -> Dict[str, GameDetails]:
 
         Returns list or False
     """ 
-    game_list = loadJSONFile(filename='game_list.json', path=Path("./config/"))
-    print(f"Found the following for game list:\n{game_list}")
+    game_list = loadJSONFile(filename='game_list.json', path=Path("./"))
+    # print(f"Found the following for game list:\n{game_list}")
     return {game_id:GameDetails.FromDict(game_id=game_id, raw_dict=game_details) for game_id,game_details in game_list.items()}
 
 def getGameDetails(game_id:str) -> Optional[GameDetails]:
