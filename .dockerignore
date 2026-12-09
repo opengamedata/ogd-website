@@ -3,6 +3,7 @@ src/assets/scripts/vendor
 gha-creds-*.json
 CITATION.cff
 README.md
+Makefile
 *__pycache__/*
 .github/
 .vscode/
