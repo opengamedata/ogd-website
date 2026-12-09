@@ -23,29 +23,16 @@ jobs:
     secrets:
       image_repository: ${{ secrets.DOCKER_IMAGE_REPO }}
 
-  get_branch:
-    name: Get Branch
-    runs-on: ubuntu-24.04
-    outputs:
-      branch_tag: ${{ steps.get_branch.outputs.branch-name }}
-    steps:
-      - name: Get Branch
-        id: get_branch
-        uses: opengamedata/actions-get-branch@v1.1
-        with:
-          n: 20
-          remove: '\.'
-
   deploy:
-    name: CI Deploy to GCP
-    needs: [build, get_branch]
+    name: Release Deploy to GCP
+    needs: [build]
     uses: ./.github/workflows/DEPLOY_website.yml
     with:
       service_name: "ogd-website"
       image_name: ${{ needs.build.outputs.image_name }}
-      revision_tag: ${{ case(github.event.action == 'released', 'latest', needs.get_branch.outputs.branch_tag) }}
+      revision_tag: latest
       remove:       false
-      as_latest:    ${{ case(github.event.action == 'released', true, false) }}
+      as_latest:    true
     secrets: inherit
 
   testbed_webpages:
