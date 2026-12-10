@@ -23,9 +23,9 @@ COPY src/ ./src
 COPY package*.json .
 RUN npm install
 # Need to install gulp package before we can run the build
-RUN apt-get update && apt-get install -y gulp
+# RUN apt-get update && apt-get install -y gulp
 RUN --mount=type=bind,source=gulpfile.js,target=gulpfile.js \
-    gulp build
+    npx gulp build
 
 # STAGE 3: Create final image
 FROM python:3.12-slim-trixie
