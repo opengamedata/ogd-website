@@ -1,4 +1,64 @@
 {
+    "AGENTS_OF_INFLUENCE": {
+        "game_name": "Agents of Influence",
+        "game_description": "Agents of Influence (AOI) is a research-backed, spy-themed educational video game that helps middle and high school students develop media literacy, critical thinking, research, and empathetic communication skills. Through interactive missions and engaging storylines, students explore topics such as AI, social media, data privacy and learn to navigate today's complex digital world.",
+        "target_audience": "6-12",
+        "subject": "Digital Literacy",
+        "developers": [
+            {
+                "name": "Alterea Inc.",
+                "link": "https://www.altereainc.com/"
+            },
+            {
+                "name": "Holy Cow Studios",
+                "link": "https://holycowprod.com/"
+            },
+            {
+                "name": "Filament Games",
+                "link": "https://www.filamentgames.com/"
+            }
+        ],
+        "play_link": "https://dashboard.agentsofinfluencegame.com/register/role",
+        "source_link": null,
+        "thumbnail_path" : "./assets/images/thumbs/agents-of-influence-thumb.png",
+        "event_readme_link": null,
+        "feature_readme_link": null,
+        "studies": [
+            {
+                "name": "Agents of Influence: Improving Youth Resilience to Misinformation through a Gamified Digital Media Literacy Intervention",
+                "authors" : [
+                    "Lee, Angela", "Stanford Social Media Lab", "Alterea Inc."
+                ],
+                "abstract": "Agents of Influence is an online video game designed to teach middle and high school students digital media literacy knowledge and critical thinking skills to improve their ability to recognize online misinformation and deception. Results from a longitudinal quasi-experimental study revealed that playing Agents of Influence improved diverse elementary school students’ ability to sort fact from fiction by 30%. Students who played the game increased their knowledge of key skills like fact-checking, reverse-image searches, and lateral reading. They also improved their ability to critically evaluate information from websites promoting false information about climate change. Students enjoyed the game and felt more capable of identifying truthful, reliable information. Together, these findings indicate that Agents of Influence is an effective tool for building youth resilience to misinformation.",
+                "paper_link": "https://fsi.stanford.edu/publication/agents-influence",
+                "year": "2026",
+                "project_code_link": null,
+                "published_in": null
+            },
+            {
+                "name": "Alterea IES SBIR Phase IA Final Report: Results of the Agents of Influence Classroom Feasibility and Promise Study",
+                "authors" : [
+                    "WestEd"
+                ],
+                "abstract": null,
+                "paper_link": null,
+                "year": "2024",
+                "project_code_link": null,
+                "published_in": null
+            },
+            {
+                "name": "Developing and Evaluating a Game-Based Approach to Media Literacy",
+                "authors" : [
+                    "Lee, Angela", "Stanford Social Media Lab", "Alterea Inc."
+                ],
+                "abstract": null,
+                "paper_link": "https://www.sri.com/education-learning/project/developing-and-evaluating-a-game-based-approach-to-media-literacy",
+                "year": "2024-26",
+                "project_code_link": null,
+                "published_in": null
+            }
+        ]
+    },
     "AQUALAB": {
         "game_name": "Wake: Tales from the Aqualab",
         "game_description": "Wake: Tales from the Aqualab is a 6th-9th grade science game that challenges students with engaging, authentic missions in a variety of ocean-based ecosystems. In Wake, students take on the role of a scientist studying ocean ecosystems, traveling to different ocean research sites to answer questions and solve problems. As they progress at their own pace, players are guided to gradually take on more complex science challenges.",
