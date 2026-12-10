@@ -12,6 +12,9 @@ on:
   push: # Trigger automatically when we do a merge to production
      branches: [ production ]
 
+env:
+  SERVICE_URL: "data.opengamedata.io"
+
 jobs:
   build:
     name: Build Docker Image
@@ -47,7 +50,7 @@ jobs:
     needs: [deploy, testbed_webpages]
     environment:
       name: deploy_release
-      url: ${{ needs.deploy.outputs.url }}
+      url: ${{ env.SERVICE_URL }}
     steps:
     - name: Announce deploy
-      run: echo "Deployed ${{ github.ref }} to ${{ case(inputs.as_latest == 'true', env.SERVICE_URL, steps.get-url.outputs.url) }}"
+      run: echo "Deployed ${{ github.ref }} to ${{ env.SERVICE_URL }}"

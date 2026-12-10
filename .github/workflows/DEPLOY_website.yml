@@ -31,9 +31,6 @@ on:
         description: "The URL of the deploy."
         value: ${{ jobs.deploy_image.outputs.url }}
 
-env:
-  SERVICE_URL: "data.opengamedata.io"
-
 jobs:
 
   deploy_image:

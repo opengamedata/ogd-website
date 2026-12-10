@@ -84,4 +84,4 @@ jobs:
       url: ${{ needs.deploy.outputs.url }}
     steps:
     - name: Announce deploy
-      run: echo "Deployed ${{ github.ref }} to ${{ case(inputs.as_latest == 'true', env.SERVICE_URL, steps.get-url.outputs.url) }}"
+      run: echo "Deployed ${{ github.ref }} to ${{ needs.deploy.outputs.url }}"
