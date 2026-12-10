@@ -4,11 +4,11 @@
     .container-fluid {
         padding-left: 7vw;
         padding-right: 7vw;
-        padding-top: 4rem;
+        padding-bottom: 4rem;
     }
     .landing-info {
-        margin-top: 3rem;
-        padding-bottom: 4rem;
+        margin-bottom: 3rem;
+        padding-top: 4rem;
         position: relative;
         &::after {
             content: "";
