@@ -640,6 +640,24 @@
         "feature_readme_link": "https://github.com/opengamedata/opengamedata-core/blob/master/src/ogd/games/SHIPWRECKS/README.md",
         "studies": []
     },
+    "STARTATHON": {
+        "game_name": "Startathon",
+        "game_description": "Startathon is a competitive, real-time simulation that places participants in the role of founders running a service-based company under time pressure. Unlike traditional entrepreneurship exercises that focus on ideation or planning, Startathon emphasizes execution, prioritization, and rapid decision-making.",
+        "target_audience": "Ages 18+",
+        "subject": "Entrepreneurship",
+        "developers": [
+            {
+                "name": "Zero2A Learning Innovations",
+                "link": "https://zero-a.me/"
+            }
+        ],
+        "play_link": null,
+        "source_link": null,
+        "thumbnail_path" : "./assets/images/thumbs/startathon-thumb.jpg",
+        "event_readme_link": null,
+        "feature_readme_link": null,
+        "studies": []
+    },
      "THERMOVR": {
         "game_name": "Thermo Lab",
         "game_description": "Thermo Lab captures the Equation of State of water--a concept from undergraduate thermo classes--in a simulation that students can touch and see and manipulate. This project is an exciting partnership with John Pfotenhauer, Professor of Thermodynamics at UW-Madison, who uses the simulation with his intro-level students.",
