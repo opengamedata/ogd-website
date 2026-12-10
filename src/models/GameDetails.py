@@ -52,57 +52,78 @@ class GameDetails:
 
     # Properties
     @property
-    def ID(self, html_safe:bool=True) -> str:
-        return html.escape(self._game_id, quote=True) if html_safe else self._game_id
+    def ID(self) -> str:
+        return html.escape(self._game_id, quote=True)
     @ID.setter
     def ID(self, game_id:str):
         self._game_id = game_id
 
     @property
-    def Name(self, html_safe:bool=True) -> str:
-        return html.escape(self._game_name, quote=True) if html_safe else self._game_name
+    def Name(self) -> str:
+        """The raw game name, without HTML safety encoding
+        """
+        return self._game_name
+    @property
+    def SafeName(self) -> str:
+        """An HTML-safe version of the game name
+        """
+        return html.escape(self._game_name, quote=False)
     @Name.setter
     def Name(self, name:str):
         self._game_name = name
 
     @property
-    def Description(self, html_safe:bool=True) -> str:
-        return html.escape(self._game_description, quote=True) if html_safe else self._game_description
+    def Description(self) -> str:
+        """The raw game description, without HTML safety encoding
+        """
+        return self._game_description
+    @property
+    def SafeDescription(self) -> str:
+        """An HTML-safe version of the game description
+        """
+        return html.escape(self._game_description, quote=False)
     @Description.setter
     def Description(self, description:str):
         self._game_description = description
 
     @property
-    def PlayLink(self, html_safe:bool=True) -> Optional[str]:
-        return html.escape(self._play_link, quote=True) if html_safe and self._play_link else self._play_link
+    def PlayLink(self) -> Optional[str]:
+        return html.escape(self._play_link, quote=True) if self._play_link else None
     @PlayLink.setter
     def PlayLink(self, link:str):
         self._play_link = link
 
     @property
-    def SourceLink(self, html_safe:bool=True) -> Optional[str]:
-        return html.escape(self._source_link, quote=True) if html_safe and self._source_link else self._source_link
+    def SourceLink(self) -> Optional[str]:
+        return html.escape(self._source_link, quote=True) if self._source_link else None
     @SourceLink.setter
     def SourceLink(self, link:str):
         self._source_link = link
 
     @property
-    def ThumbPath(self, html_safe:bool=True) -> Optional[str]:
-        return html.escape(self._thumbnail_path, quote=True) if html_safe and self._thumbnail_path else self._thumbnail_path
+    def ThumbPath(self) -> Optional[str]:
+        return html.escape(self._thumbnail_path, quote=True) if self._thumbnail_path else self._thumbnail_path
     @ThumbPath.setter
     def ThumbPath(self, path:str):
         self._thumbnail_path = path
 
     @property
-    def DeveloperName(self, html_safe:bool=True) -> Optional[str]:
-        return html.escape(self._developer_name, quote=True) if html_safe and self._developer_name else self._developer_name
+    def DeveloperName(self) -> Optional[str]:
+        """The raw game developer's name, without HTML safety encoding
+        """
+        return self._developer_name
+    @property
+    def SafeDeveloperName(self) -> Optional[str]:
+        """An HTML-safe version of the game developer's name
+        """
+        return html.escape(self._developer_name, quote=True) if self._developer_name else None
     @DeveloperName.setter
     def DeveloperName(self, name:str):
         self._developer_name = name
 
     @property
-    def DeveloperLink(self, html_safe:bool=True) -> Optional[str]:
-        return html.escape(self._developer_link, quote=True) if html_safe and self._developer_link else self._developer_link
+    def DeveloperLink(self) -> Optional[str]:
+        return html.escape(self._developer_link, quote=True) if self._developer_link else self._developer_link
     @DeveloperLink.setter
     def DeveloperLink(self, link:str):
         self._developer_link = link
@@ -112,7 +133,7 @@ class GameDetails:
         return self._publications
 
     @property
-    def DeveloperIconFilename(self, html_safe:bool=True) -> str:
+    def DeveloperIconFilename(self) -> str:
         path = None
         match self._developer_name:
             case 'PBS Wisconsin':
@@ -123,4 +144,4 @@ class GameDetails:
                 path = 'eUCM/eucm-64.png'
             case _:
                 path = 'fieldday/fieldday-64.png'
-        return html.escape(path, quote=True) if html_safe else path
+        return html.escape(path, quote=True)
