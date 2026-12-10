@@ -1,16 +1,23 @@
 # See http://help.github.com/ignore-files/ for more about ignoring files.
-site/**/AppConfig.php
+.vscode/*.json
+**/__pycache__/
+.venv*
+**/AppConfig.php
+**/AppConfig.py
 **/php_errors.log
+cspell.json
+**/*.bak
+src/**/game_list.json
 
 # compiled output
-/site/assets/styles/*.css
+/src/assets/styles/*.css
 
 # dependencies
 /node_modules
-/site/assets/scripts/axios.min.js
-/site/assets/scripts/bootstrap.bundle.min.js
-/site/assets/scripts/chart.umd.js
-/site/assets/scripts/vendor
+/src/assets/scripts/axios.min.js
+/src/assets/scripts/bootstrap.bundle.min.js
+/src/assets/scripts/chart.umd.js
+/src/assets/scripts/vendor
 
 # profiling files
 chrome-profiler-events.json
