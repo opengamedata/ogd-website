@@ -48,6 +48,7 @@ jobs:
   deploy_summary:
     name: Summarize Deploy
     needs: [deploy, testbed_webpages]
+    runs-on: ubuntu-24.04
     environment:
       name: deploy_release
       url: ${{ env.SERVICE_URL }}
