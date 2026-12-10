@@ -41,3 +41,13 @@ jobs:
     uses: ./.github/workflows/TEST_webpages.yml
     with:
       custom_deploy_url: ${{ needs.deploy.outputs.url }}
+
+  deploy_summary:
+    name: Summarize Deploy
+    needs: [deploy, testbed_webpages]
+    environment:
+      name: deploy_release
+      url: ${{ needs.deploy.outputs.url }}
+    steps:
+    - name: Announce deploy
+      run: echo "Deployed ${{ github.ref }} to ${{ case(inputs.as_latest == 'true', env.SERVICE_URL, steps.get-url.outputs.url) }}"

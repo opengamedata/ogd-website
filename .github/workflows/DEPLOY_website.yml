@@ -59,9 +59,6 @@ jobs:
         revision_tag:      ${{ inputs.revision_tag }}
         revision_url_hash: ${{ vars.GCLOUD_REVISION_HASH }}
 
-    - name: Announce deploy
-      run: echo "Deploying ${{ github.ref }} to ${{ case(inputs.as_latest == 'true', env.SERVICE_URL, steps.get-url.outputs.url) }}"
-
     # Need checkout in order to have authentication step apply to deploy step.
     - name: Checkout repository
       uses: actions/checkout@v7.0.1
