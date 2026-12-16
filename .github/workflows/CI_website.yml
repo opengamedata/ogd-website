@@ -76,9 +76,9 @@ jobs:
     with:
       custom_deploy_url: ${{ needs.deploy.outputs.url }}
 
-  deploy_summary:
+  summary:
     name: Summarize Deploy
-    needs: [deploy, testbed_webpages]
+    needs: [deploy]
     runs-on: ubuntu-24.04
     environment:
       name: deploy_staging
