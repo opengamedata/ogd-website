@@ -12,7 +12,7 @@ on:
       CUSTOM_API_ENDPOINT:
         description: "Custom API Endpoint: Set an alternate path to a website API wsgi app."
         required: false
-        default: "https://ogd-services.fielddaylab.wisc.edu/wsgi-bin/opengamedata-website-api/production/app.wsgi/"
+        default: "https://file.api.opengamedata.io/"
   push: # Trigger automatically when we do a push to the site.
     paths:
     - '.github/workflows/CI_website.yml'

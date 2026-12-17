@@ -42,6 +42,9 @@ jobs:
       url: ${{ steps.get-url.outputs.url }}
     if: inputs.remove == false
     runs-on: ubuntu-24.04
+    environment:
+      name: deploy
+      url: https://${{ case(inputs.as_latest == 'true', env.SERVICE_URL, steps.get-url.outputs.url) }}
     concurrency:
       group: ${{ github.repository }}-${{ github.ref }}-${{ github.workflow }}-deploy
       cancel-in-progress: true
@@ -58,9 +61,6 @@ jobs:
         service_name:      ${{ inputs.service_name }}
         revision_tag:      ${{ inputs.revision_tag }}
         revision_url_hash: ${{ vars.GCLOUD_REVISION_HASH }}
-
-    - name: Announce deploy
-      run: echo "Deploying ${{ github.ref }} to ${{ case(inputs.as_latest == 'true', env.SERVICE_URL, steps.get-url.outputs.url) }}"
 
     # Need checkout in order to have authentication step apply to deploy step.
     - name: Checkout repository
