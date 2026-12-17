@@ -42,7 +42,7 @@ jobs:
     with:
       image_tag: ${{ needs.get_branch.outputs.branch_tag }}
       api_url: "https://file.api.opengamedata.io"
-      dashboard_url: &dash_url https://${{vars.OGD_SERVICES_HOST}}/designer-dashboard/v1.0.0/
+      dashboard_url: &dash_url https://ogd-design-dashboard.vercel.app
     secrets:
       image_repository: ${{ secrets.DOCKER_IMAGE_REPO }}
 
@@ -54,7 +54,7 @@ jobs:
   #   with:
   #     image_tag: ${{ needs.get_branch.outputs.branch_tag }}
   #     api_url: ${{ inputs.CUSTOM_API_ENDPOINT }}
-  #     dashboard_url: *dash_url https://${{vars.OGD_SERVICES_HOST}}/designer-dashboard/v1.0.0/
+  #     dashboard_url: *dash_url https://ogd-design-dashboard.vercel.app
   #   secrets:
   #     image_repository: ${{ secrets.DOCKER_IMAGE_REPO }}
 
