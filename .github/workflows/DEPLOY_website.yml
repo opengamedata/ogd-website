@@ -31,17 +31,20 @@ on:
         description: "The URL of the deploy."
         value: ${{ jobs.deploy_image.outputs.url }}
 
+env:
+  SERVICE_URL: "data.opengamedata.io"
+
 jobs:
 
   deploy_image:
     name: Deploy Image to Google Cloud
     outputs:
-      url: https://${{ steps.get-url.outputs.url }}
+      url: ${{ steps.get-url.outputs.url }}
     if: inputs.remove == false
     runs-on: ubuntu-24.04
     environment:
       name: deploy
-      url: https://${{ steps.get-url.outputs.url }}
+      url: https://${{ case(inputs.as_latest == 'true', env.SERVICE_URL, steps.get-url.outputs.url) }}
     concurrency:
       group: ${{ github.repository }}-${{ github.ref }}-${{ github.workflow }}-deploy
       cancel-in-progress: true

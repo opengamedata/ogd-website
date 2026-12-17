@@ -12,9 +12,6 @@ on:
   push: # Trigger automatically when we do a merge to production
      branches: [ production ]
 
-env:
-  SERVICE_URL: "data.opengamedata.io"
-
 jobs:
   build:
     name: Build Docker Image
