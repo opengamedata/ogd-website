@@ -36,7 +36,7 @@ jobs:
   deploy_image:
     name: Deploy Image to Google Cloud
     outputs:
-      url: ${{ steps.get-url.outputs.url }}
+      url: https://${{ steps.get-url.outputs.url }}
     if: inputs.remove == false
     runs-on: ubuntu-24.04
     concurrency:
