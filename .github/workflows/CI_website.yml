@@ -75,14 +75,3 @@ jobs:
     uses: ./.github/workflows/TEST_webpages.yml
     with:
       custom_deploy_url: ${{ needs.deploy.outputs.url }}
-
-  summary:
-    name: Summarize Deploy
-    needs: [deploy]
-    runs-on: ubuntu-24.04
-    environment:
-      name: deploy_staging
-      url: ${{ needs.deploy.outputs.url }}
-    steps:
-    - name: Announce deploy
-      run: echo "Deployed ${{ github.ref }} to ${{ needs.deploy.outputs.url }}"
