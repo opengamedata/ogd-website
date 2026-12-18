@@ -86,6 +86,10 @@ class GameDetails:
     def Description(self, description:str):
         self._game_description = description
 
+    # TODO : determine if we actually want links to have HTML safety parsing.
+    # On the one hand, we are getting them from safe source, so should be fine.
+    # On the other, we have plans to start getting these details from a self-service microservice.
+    # Back on the first hand, links have valid reasons to contain ampersands, maybe there's a link sanitizer we could use instead?
     @property
     def PlayLink(self) -> Optional[str]:
         return html.escape(self._play_link, quote=True) if self._play_link else None
