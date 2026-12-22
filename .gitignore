@@ -4,6 +4,7 @@
 .venv*
 **/AppConfig.php
 **/AppConfig.py
+**/config.py
 **/php_errors.log
 cspell.json
 **/*.bak
