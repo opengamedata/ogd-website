@@ -31,12 +31,11 @@ class WebsiteConfig(ServerConfig):
 
     def __init__(self, name:str, all_elements:Dict[str, Any]):
         if not hasattr(self, '_initialized'):
-            self._run_local       : bool = all_elements.get("LOCAL", False)
             self._display_version : bool = all_elements.get("DISPLAY_VERSION", False)
             self._api_base        : str  = all_elements.get("WEBSITE_API_URL_BASE", WebsiteConfig._DEFAULT_API_URL)
             self._dashboard_base  : str  = all_elements.get("DASHBOARD_URL_BASE", WebsiteConfig._DEFAULT_DASH_URL)
 
-            _used = {"LOCAL", "DISPLAY_VERSION", "WEBSITE_API_URL_BASE", "DASHBOARD_URL_BASE"}
+            _used = {"DISPLAY_VERSION", "WEBSITE_API_URL_BASE", "DASHBOARD_URL_BASE"}
             _leftovers = { key : val for key,val in all_elements.items() if key not in _used }
             super().__init__(
                 name=name,
@@ -45,10 +44,6 @@ class WebsiteConfig(ServerConfig):
                 other_elements=_leftovers
             )
             self._initialized = True
-
-    @property
-    def RunLocal(self) -> bool:
-        return self._run_local
 
     @property
     def DisplayVersion(self) -> bool:
@@ -65,7 +60,6 @@ class WebsiteConfig(ServerConfig):
     @property
     def AsDict(self) -> Map:
         return super().AsDict | {
-            "LOCAL":self.RunLocal,
             "DISPLAY_VERSION":self.DisplayVersion,
             "FILE_API_URL_BASE":self.FileAPIBase,
             "DASHBOARD_URL_BASE":self.DashboardBase

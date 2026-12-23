@@ -1,5 +1,4 @@
 settings = {
-    "LOCAL"           : True,
     "DISPLAY_VERSION" : False,
     "FILE_API_URL_BASE"  : 'OGD_API_PATH_BASE',
     "DASHBOARD_URL_BASE" : 'DASHBOARD_PATH_BASE'
