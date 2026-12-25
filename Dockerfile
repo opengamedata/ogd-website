@@ -39,7 +39,7 @@ ENV PATH="/python/.venv/bin:$PATH"
 
 COPY --exclude=assets src/ ./
 # Remove redundant copy of the package code
-COPY config/AppConfig.py ./AppConfig.py
+COPY config/config.py ./config.py
 COPY config/game_list.json ./game_list.json
 
 CMD ["gunicorn", \
