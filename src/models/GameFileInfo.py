@@ -5,7 +5,7 @@ from typing import Dict, List, Optional
 
 from dateutil.relativedelta import relativedelta
 
-from AppConfig import AppConfig
+from configs.WebsiteConfig import WebsiteConfig
 
 class GameFileInfo:
     """GameFileInfo
@@ -117,7 +117,7 @@ class GameFileInfo:
         return html.escape(str(self._players_template), quote=True) if html_safe else self._players_template
     @property
     def PlayersDashboardLink(self, html_safe:bool=True) -> Optional[str]:
-        dash_base = AppConfig.APP_CONFIG.get("DASHBOARD_URL_BASE")
+        dash_base = WebsiteConfig.DashboardBase
         dash_url  = f"{dash_base}?game={self.GameID}&year={self.FirstYear}&month={self.FirstMonth}&level=player"
         return html.escape(dash_url, quote=True) if html_safe else dash_url
     @property
@@ -128,7 +128,7 @@ class GameFileInfo:
         return html.escape(str(self._population_template), quote=True) if html_safe else self._population_template
     @property
     def PopulationDashboardLink(self, html_safe:bool=True) -> Optional[str]:
-        dash_base = AppConfig.APP_CONFIG.get("DASHBOARD_URL_BASE")
+        dash_base = WebsiteConfig.DashboardBase
         dash_url  = f"{dash_base}?game={self.GameID}&year={self.FirstYear}&month={self.FirstMonth}&level=population"
         return html.escape(dash_url, quote=True) if html_safe else dash_url
     @property

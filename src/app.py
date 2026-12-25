@@ -26,7 +26,6 @@ from models.GameFileInfo import GameFileInfo
 from models.PipelineElement import PipelineElement
 
 application = Flask(__name__, static_folder="assets")
-# application.config.update(AppConfig.APP_CONFIG)
 
 web_cfg = WebsiteConfig.FromDict(name="DataWebsiteConfiguration", unparsed_elements=settings)
 # At outset, put out a ping of the base API URL with a fairly long timeout.
