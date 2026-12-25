@@ -16,7 +16,7 @@ NOTE: a local install of PHP and the php_curl bindings are sufficient to test th
 
 ### Build the Website
 
-1. Create a copy of `AppConfig.py` from the `AppConfig.py.template` file in the `%project_dir%/src/config` folder.  
+1. Create a copy of `config.py` from the `config.py.template` file in the `%project_dir%/src/config` folder.  
     * NOTE: This approach ensures local config settings are not committed by mistake. Any desired changes to the default configuration can be copied back to the `.template` file and committed.
 2. Run `npm install` in your `%project_dir%`
 3. Run `gulp build` to build the site for deployment.  
@@ -31,16 +31,7 @@ The API (opengamedata-website-api) should be running on <http://localhost:5000> 
 
 Alternately, you may use an online instance of the File API.
 
-- Ensure the following is commented out in the `src/config/AppConfig.py` file:
-
-    ```py
-    # If hostname starts with localhost
-    if request.host in {'localhost', '127.0.0.1'}:
-        # Assume we're in a development environment
-        APP_CONFIG['WEBSITE_API_URL_BASE'] = 'http://localhost:5000/'
-    ```
-
-- Then set the `$APP_CONFIG['WEBSITE_API_URL_BASE']` line with a valid online path, such as the main instance hosted on `ogd-services`: <https://ogd-services.fielddaylab.wisc.edu/wsgi-bin/opengamedata/apis/files/app.wsgi/>
+- Then set the `"WEBSITE_API_URL_BASE"` line with a valid online path, such as the main instance hosted on `opengamedata.io`: <files.api.opengamedata.io>
 
 ### Run the Website
 
