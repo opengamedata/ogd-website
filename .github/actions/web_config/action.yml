@@ -38,7 +38,7 @@ runs:
       shell: bash
     - name: Set API Base URL
       run: |
-        sed -i 's"FILE_API_URL_BASE"\s*:\s*".*"@"FILE_API_URL_BASE" : "${{inputs.api_base}}"@g'      ${{ inputs.config_path }}/config.py
+        sed -i 's@"FILE_API_URL_BASE"\s*:\s*".*"@"FILE_API_URL_BASE" : "${{inputs.api_base}}"@g'      ${{ inputs.config_path }}/config.py
       shell: bash
     - name: Set Dashboard Base URL
       run: |
