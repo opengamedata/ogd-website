@@ -3,7 +3,7 @@
 	"tasks": [
 		{
 			"type": "docker-build",
-			"label": "docker-build-web",
+			"label": "docker-build: web",
 			"dockerBuild": {
 				"context": "${workspaceFolder}",
 				"dockerfile": "${workspaceFolder}/Dockerfile",
@@ -13,7 +13,7 @@
 		{
 			"type": "docker-run",
 			"label": "docker-dbg: web",
-			"dependsOn": ["docker-build-web"],
+			"dependsOn": ["docker-build: web"],
 			"dockerRun": {
 				"containerName": "ogd-web",
 				"image": "ogd-website:testing",
