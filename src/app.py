@@ -17,45 +17,24 @@ from ogd.apis.models.files.DatasetResources import DatasetResourcesRequest, Data
 from ogd.apis.models.files.GameSummaries import GameSummaries, GameSummariesRequest
 from ogd.apis.models.files.DatasetResources import DatasetResourcesRequest, DatasetResources
 
-from AppConfig import AppConfig
+from config import settings
+from configs.WebsiteConfig import WebsiteConfig
 from includes import services
 from models.GameCard import GameCard
 from models.GameDetails import GameDetails
 from models.GameFileInfo import GameFileInfo
 from models.PipelineElement import PipelineElement
 
-# Ensure this path is writable by the user the WSGI daemon runs as
-# os.environ['OGD_FLASK_APP_LOG_FILE'] = '/var/log/flask-apps/ogd-website.log'
-
-# HOME_FOLDER = "placeholder home"
-
-
-# Specifying the path used in the hosting environment, there might be a better way to do this
-# if not HOME_FOLDER in sys.path:
-#     sys.path.append(HOME_FOLDER)
-
-# if not AppConfig.APP_CONFIG['LOCAL']:
-#     py_version = ".".join([str(sys.version_info.major), str(sys.version_info.minor)])
-#     packages_dir = Path(HOME_FOLDER) / ".venv" / "lib" / f"python{py_version}" / "site-packages"
-
-#     site.addsitedir(str(packages_dir))
-#     sys.path.insert(0, sys.path.pop()) # Move venv sitedir to front of sys.path
-
-    # os.chdir(HOME_FOLDER)
-    # activation_file = Path(HOME_FOLDER) / ".venv" / "bin" / "activate_this.py"
-    # with open(activation_file, encoding="UTF-8") as activate:
-    #     exec(activate.read(), {"__file__":activation_file}) # necessary HACK pylint: disable=exec-used
-
-
 application = Flask(__name__, static_folder="assets")
-application.config.update(AppConfig.APP_CONFIG)
+
+web_cfg = WebsiteConfig.FromDict(name="DataWebsiteConfiguration", unparsed_elements=settings)
 # At outset, put out a ping of the base API URL with a fairly long timeout.
 # This is to ensure that we don't have timeouts later simply due to the API taking time to spin up,
 # which can be an issue if using dynamic start/stop of VMs via GCP.
 # In most cases, this should just add a constant of a few millis to the time to load page (TODO : test that assumption),
 # and if it's been a while since anyone hit the API, it adds a short delay instead of failing.
 preheat = APIRequest(
-    url=AppConfig.APP_CONFIG.get('WEBSITE_API_URL_BASE', "http://localhost:5000"),
+    url=web_cfg.FileAPIBase,
     request_type=RESTType.GET,
     timeout=5
 ).Execute(logger=application.logger)
@@ -73,25 +52,6 @@ def log(msg:str, level:str="INFO"):
             application.logger.debug(msg)
     return ""
 
-# @application.template_filter('purgeapp')
-# def purgeapp(url:str) -> str:
-#     """HACK: Custom filter to remove `app.wsgi/` from any url_for paths.
-
-#     This should allow us to take advantage of using url_for(...) even while the URLs technically include
-#     `.../app.wsgi/...` somewhere within them.
-#     Currently, this is causing 404s because we end up with hrefs whose paths look something like:
-#     `web.site/path/to/branch/app.wsgi/assets/style/styles.css` or similar.
-
-#     Hopefully, we'll be able to solve the fundamental issue of app.wsgi being in the URL at all,
-#     but until then, this might get us back to sane file paths.
-
-#     :param url: The URL from which to purge `app.wsgi/`
-#     :type url: str
-#     :return: The URL with `app.wsgi/` stripped
-#     :rtype: str
-#     """
-#     return re.sub(pattern="app.wsgi/", repl="", string=url)
-
 @application.route("/")
 @application.route("/index")
 @application.route("/index.html")
@@ -100,11 +60,11 @@ def index():
     game_details = services.getGameList()
     try:
         game_data_summaries = GameSummariesRequest(
-            api_base_url=AppConfig.APP_CONFIG.get('WEBSITE_API_URL_BASE', "http://localhost:5000"),
+            api_base_url=web_cfg.FileAPIBase,
             timeout=3
         ).Execute(logger=current_app.logger)
     except Exception:
-        return render_template("index/index.html", games=[], display_version=AppConfig.APP_CONFIG.get("DISPLAY_VERSION", True))
+        return render_template("index/index.html", games=[], display_version=web_cfg.DisplayVersion)
 
     game_cards = []
     for game_id,game_details in game_details.items():
@@ -118,17 +78,17 @@ def index():
         game_card = GameCard(game=game_details, game_data_summary=game_summary)
         game_cards.append(game_card)
 
-    return render_template("index/index.html", games=game_cards, display_version=AppConfig.APP_CONFIG.get("DISPLAY_VERSION", True))
+    return render_template("index/index.html", games=game_cards, display_version=web_cfg.DisplayVersion)
     
 @application.route("/about")
 @application.route("/about.html")
 def about():
-    return render_template("about/about.html", display_version=AppConfig.APP_CONFIG.get("DISPLAY_VERSION", True))
+    return render_template("about/about.html", display_version=web_cfg.DisplayVersion)
 
 @application.route("/getinvolved")
 @application.route("/getinvolved.html")
 def getinvolved():
-    return render_template("getinvolved/getinvolved.html", display_version=AppConfig.APP_CONFIG.get("DISPLAY_VERSION", True))
+    return render_template("getinvolved/getinvolved.html", display_version=web_cfg.DisplayVersion)
 
 @application.route("/gamedata")
 @application.route("/gamedata.html")
@@ -178,28 +138,52 @@ def gamedata():
         last_month = date.today().replace(day=1) - timedelta(days=1)
         try:
             dataset_files = DatasetResourcesRequest(
-                api_base_url=AppConfig.APP_CONFIG.get('WEBSITE_API_URL_BASE', "http://localhost:5000"),
+                api_base_url=web_cfg.FileAPIBase,
                 game_id=game_id,
                 year=last_month.year,
                 month=last_month.month,
                 timeout=1
             ).Execute(logger=current_app.logger)
         except Exception:
-            ret_val = render_template("gamedata/gamedata.html", game_details=game_details, game_files=None, buttons=generatePipelineButtons(None), display_version=AppConfig.APP_CONFIG.get("DISPLAY_VERSION"))
+            ret_val = render_template(
+                "gamedata/gamedata.html",
+                game_details=game_details,
+                game_files=None,
+                buttons=generatePipelineButtons(None),
+                display_version=web_cfg.DisplayVersion
+            )
         else:
             # game_files = services.getGameFileInfoByMonth(game_id, year=last_month.year, month=last_month.month)
             if isinstance(dataset_files, DatasetResources):
                 buttons = generatePipelineButtons(dataset_files)
-                ret_val = render_template("gamedata/gamedata.html", game_details=game_details, game_files=dataset_files, buttons=buttons, display_version=AppConfig.APP_CONFIG.get("DISPLAY_VERSION"))
+                ret_val = render_template(
+                    "gamedata/gamedata.html",
+                    game_details=game_details,
+                    game_files=dataset_files,
+                    buttons=buttons,
+                    display_version=web_cfg.DisplayVersion
+                )
             else:
                 err_str = f"Request for DatasetResources on {game_id} {last_month} dataset did not get a successful result!"
                 current_app.logger.error(err_str)
                 buttons = generatePipelineButtons(None)
-                ret_val = render_template("gamedata/gamedata.html", game_details=game_details, game_files=None, buttons=buttons, display_version=AppConfig.APP_CONFIG.get("DISPLAY_VERSION"))
+                ret_val = render_template(
+                    "gamedata/gamedata.html",
+                    game_details=game_details,
+                    game_files=None,
+                    buttons=buttons,
+                    display_version=web_cfg.DisplayVersion
+                )
     else:
         err_str = "gamedata.html got request with no game parameter!"
         current_app.logger.error(err_str)
-        ret_val = render_template("gamedata/gamedata.html", game_details=None, game_files=None, buttons=generatePipelineButtons(None), display_version=AppConfig.APP_CONFIG.get("DISPLAY_VERSION"))
+        ret_val = render_template(
+            "gamedata/gamedata.html",
+            game_details=None,
+            game_files=None,
+            buttons=generatePipelineButtons(None),
+            display_version=web_cfg.DisplayVersion
+        )
     return ret_val
 
 def generatePipelineButtons(game_files:Optional[DatasetResources]) -> Dict[str, PipelineElement]:

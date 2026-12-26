@@ -13,8 +13,6 @@ from ogd.common.utils.fileio import loadJSONFile
 # from ogd.apis.models.files.GameSummaries import GameSummaries
 # from ogd.apis.utils.APIUtils import urljoin
 
-# from AppConfig import AppConfig
-# from models.APIResponse import APIResponse
 from models.GameDetails import GameDetails
 # from models.GameFileInfo import GameFileInfo
 
