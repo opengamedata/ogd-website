@@ -13,42 +13,48 @@ env:
     
 jobs:
   branch_delete:
-    name: Branch Deletion Cleanup
+    name: Remove Website Deploy
     if: github.event.ref_type == 'branch'
-    runs-on: ubuntu-22.04
-    # concurrency:
-    #   group: ${{ github.repository }}-${{ github.ref }}-${{ github.workflow }}
-    #   cancel-in-progress: false
+    runs-on: ubuntu-24.04
+    permissions:
+      packages: write # scope permissions within GH to managing packages
+    concurrency:
+      group: ${{ github.repository }}-${{ github.ref }}-${{ github.workflow }}
+      cancel-in-progress: false
     
     steps:
-
-    # 1. Local checkout & config
-    
-    # 2. Build 
-
-    # 3. Remote config & clean
-    - name: Connect to VPN
-      uses: opengamedata/actions-openconnect-vpn@v1.1
+    - name: Get Branch
+      id: get_branch
+      uses: opengamedata/actions-get-branch@v1.1
       with:
-        username: ${{ secrets.VPN_USER }}
-        password: ${{ secrets.VPN_PASS }}
-        endpoint: "soe.vpn.wisc.edu"
+        n: 20
+        remove: '\.'
 
-    - name: Setup Access Key
-      run: |
-        mkdir -p ~/.ssh
-        echo '${{secrets.CLEAN_KEY}}' >> ./key.txt
-        chmod 600 ./key.txt
+    - name: Get URL
+      id: get-url
+      uses: opengamedata/actions-derive-gcp-url@v1.0
+      with:
+        service_name:      'ogd-website-test'
+        revision_tag:      ${{ steps.get_branch.outputs.branch_tag }}
+        revision_url_hash: ${{ vars.GCLOUD_REVISION_HASH }}
 
-    - name: Remove branch folder
-      run: ssh -o StrictHostKeyChecking=no -T -i ./key.txt ${{ secrets.CLEAN_USER }}@${{ env.DEPLOY_HOST }} "rm -r ${{ env.DEPLOY_PATH }}"
-    
     - name: Announce cleanup
-      run: echo "Removed branch deploy at ${{ env.DEPLOY_URL }}"
+      run: echo "Removing branch deploy at ${{ steps.get-url.outputs.url }}"
+    
+    # 1. Remove Image from GitHub
+
+    - name: Remove Image from Repo
+      uses: dataaxiom/ghcr-cleanup-action@v1.2.2
+      with:
+        delete-tags: ${{ steps.get_branch.outputs.branch_tag }}
+
+    - name: Clean any other Untagged Images from Repo
+      uses: dataaxiom/ghcr-cleanup-action@v1.2.2
+
+    # 2. Remove from GCP
+    # TODO
 
     - name: Upload logs as artifacts
-      if: failure()
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7.0.1
       with:
         path: ./*.log
-    
